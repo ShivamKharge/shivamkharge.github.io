@@ -665,6 +665,110 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    
+(async function () {
+  const $ = id => document.getElementById(id);
+
+  const button = $("chessRefresh");
+  const status = $("chess-status");
+  const cacheKey = "shivam-chess-ratings-v1";
+
+  if (!button || !status) return;
+
+  const fields = [
+    "cc-rapid", "cc-blitz", "cc-bullet", "cc-peak",
+    "li-rapid", "li-blitz", "li-bullet", "li-classical"
+  ];
+
+  function display(id, value) {
+    $(id).textContent =
+      Number.isFinite(value) && value > 0
+        ? value.toLocaleString("en-IN")
+        : "—";
+  }
+
+  function showRatings(data) {
+    fields.forEach(id => display(id, data.ratings[id]));
+  }
+
+  // Show previously saved ratings immediately
+  let cached = null;
+
+  try {
+    cached = JSON.parse(localStorage.getItem(cacheKey));
+    if (cached?.ratings) {
+      showRatings(cached);
+      status.textContent =
+        "Last updated: " +
+        new Date(cached.updatedAt).toLocaleString();
+    }
+  } catch (error) {
+    console.warn("Could not load cached ratings:", error);
+  }
+
+  async function loadRatings() {
+    button.disabled = true;
+
+    if (!cached) {
+      status.textContent = "Updating ratings...";
+    }
+
+    try {
+      const [ccResponse, liResponse] = await Promise.all([
+        fetch("https://api.chess.com/pub/player/ShivamKharge/stats"),
+        fetch("https://lichess.org/api/user/Shivam_Kharge")
+      ]);
+
+      if (!ccResponse.ok || !liResponse.ok) {
+        throw new Error("Could not retrieve both profiles.");
+      }
+
+      const [cc, li] = await Promise.all([
+        ccResponse.json(),
+        liResponse.json()
+      ]);
+
+      const data = {
+        updatedAt: new Date().toISOString(),
+        ratings: {
+          "cc-rapid": cc.chess_rapid?.last?.rating,
+          "cc-blitz": cc.chess_blitz?.last?.rating,
+          "cc-bullet": cc.chess_bullet?.last?.rating,
+          "cc-peak": cc.chess_rapid?.best?.rating,
+          "li-rapid": li.perfs?.rapid?.rating,
+          "li-blitz": li.perfs?.blitz?.rating,
+          "li-bullet": li.perfs?.bullet?.rating,
+          "li-classical": li.perfs?.classical?.rating
+        }
+      };
+
+      showRatings(data);
+
+      // Save the latest successful ratings
+      localStorage.setItem(cacheKey, JSON.stringify(data));
+
+      cached = data;
+
+      status.textContent =
+        "Last updated: " +
+        new Date(data.updatedAt).toLocaleString();
+
+    } catch (error) {
+      console.error("Chess ratings:", error);
+
+      status.textContent = cached
+        ? "Showing previously saved ratings · Update failed"
+        : "Unable to load ratings. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", loadRatings);
+
+  loadRatings();
+})();
+          
   </script>
 </body>
 </html>
