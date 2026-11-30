@@ -55,6 +55,12 @@
       background:linear-gradient(145deg,#1b2635,#10151e 65%); display:grid; place-items:center; overflow:hidden;
       box-shadow:0 25px 80px rgba(0,0,0,.35); position:relative;
     }
+    .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+    }
     .portrait::before { content:""; position:absolute; inset:12px; border:1px dashed rgba(180,205,235,.2); border-radius:12px; }
     .portrait .placeholder { text-align:center; color:#8290a4; z-index:1; padding:20px; }
     .portrait .placeholder svg { width:64px; height:64px; opacity:.55; display:block; margin:0 auto 14px; }
@@ -159,18 +165,9 @@
           <a class="btn" href="#about">A little about me</a>
         </div>
       </div>
-      <div class="portrait-wrap">
-             <img src="pofile.jpg" alt="Portrait of Shivam Kharge" class="your-photo">
-        <div class="portrait">
-          <div class="placeholder">
-            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <circle cx="32" cy="22" r="11" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M11 55c2.8-11 10-16.5 21-16.5S50.2 44 53 55" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <span>Portrait space</span>
-          </div>
-        </div>
-        <div class="portrait-note">A photograph will go here</div>
+      <div class="portrait">
+  <img src="profile.jpg" alt="Shivam Kharge">
+      </div>
       </div>
     </div>
 
