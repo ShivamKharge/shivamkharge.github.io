@@ -83,7 +83,53 @@
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
 }
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
 
+  /* Fade all four edges and corners */
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 82% at 50% 48%,
+    #000 48%,
+    rgba(0, 0, 0, 0.9) 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 82% at 50% 48%,
+    #000 48%,
+    rgba(0, 0, 0, 0.9) 65%,
+    transparent 100%
+  );
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  mix-blend-mode: normal;
+}
+
+/* Blend the red spotlight into the portrait */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 92% 48%,
+    rgba(190, 25, 40, 0.20),
+    transparent 55%
+  );
+}
 .portrait img {
   width: 100%;
   height: 100%;
