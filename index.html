@@ -162,7 +162,7 @@
         rgba(115, 18, 32, .09) 34%,
         transparent 70%
       );
-      filter: blur(24px);
+      filter: blur(35px);
     }
     .portrait {
       position: relative;
@@ -193,14 +193,16 @@
         transparent 100%
       );
     }
-    .portrait img {
+     .portrait img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       border: 0;
       mix-blend-mode: normal;
+      filter: brightness(0.7); /* Reduces brightness to 70% (a 30% reduction) */
     }
+    
     .portrait-note {
       text-align: right;
       color: #768397;
