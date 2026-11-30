@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shivam Kharge | Physics, Mathematics & Systems</title>
+
+  <meta name="description" content="The personal website of Shivam Kharge. Exploring physics, mathematics, probability, information theory and systems design.">
+  <meta name="author" content="Shivam Kharge">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://shivamkharge.com/">
+
+  <!-- Neo-inspired typography: Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shivam Kharge — Independent Explorations">
+  <meta property="og:description" content="Exploring the intersection of mathematics, physics and complex systems.">
+  <meta property="og:url" content="https://shivamkharge.com/">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shivam Kharge",
+    "url": "https://shivamkharge.com/",
+    "description": "Student exploring physics, mathematics, probability, information theory and systems design.",
+    "knowsAbout": [
+      "Physics",
+      "Mathematics",
+      "Probability Theory",
+      "Information Theory",
+      "Systems Design",
+      "Computer Science"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/shivamkharge/",
+      "https://github.com/shivamkharge",
+      "https://x.com/shivamkharge"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #111a2d;
+      --text: #edf2ff;
+      --muted: #9ba9c2;
+      --accent: #7daaff;
+      --border: rgba(255,255,255,0.10);
+      --max-width: 1050px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.75;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 48px, var(--max-width));
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11,16,32,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 130px 0 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: #244b91;
+      filter: blur(160px);
+      opacity: 0.18;
+      top: 10px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 82px);
+      line-height: 1.12;
+      letter-spacing: -2.8px;
+      font-weight: 800;
+      max-width: 850px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      margin-top: 28px;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 22px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #071020;
+      border-color: var(--accent);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      font-weight: 750;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.95;
+      font-weight: 400;
+    }
+
+    /* Interest cards */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 10px;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(125,170,255,0.5);
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.4px;
+    }
+
+    .card p:last-child {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* Perspective */
+
+    .statement {
+      max-width: 800px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.6;
+      letter-spacing: -0.8px;
+      font-weight: 600;
+    }
+
+    .statement span {
+      color: var(--accent);
+    }
+
+    /* Current explorations */
+
+    .explore-list {
+      list-style: none;
+      margin-top: 28px;
+    }
+
+    .explore-list li {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .explore-list span {
+      color: var(--muted);
+      text-align: right;
+      font-weight: 400;
+    }
+
+    /* Profiles */
+
+    .profiles {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .profile-link {
+      padding: 12px 20px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .profile-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 36px, var(--max-width));
+      }
+
+      .nav-inner {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 95px 0 75px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+
+      .explore-list li {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .explore-list span {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 370px) {
+      .nav-links {
+        gap: 11px;
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <div class="container nav-inner">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#focus">Interests</a></li>
+        <li><a href="#explorations">Explorations</a></li>
+        <li><a href="#connect">Connect</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+
+    <header class="hero container" id="home">
+      <p class="eyebrow">Independent learner · India</p>
+
+      <h1>
+        Shivam<br>
+        <span>Kharge.</span>
+      </h1>
+
+      <p class="hero-description">
+        Exploring the underlying structures of reality
+        through physics, mathematics and computation.
+        Interested in understanding how simple principles
+        give rise to complex systems.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#about" class="button primary">Explore my work</a>
+        <a href="#connect" class="button">Connect with me ↗</a>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <div class="container">
+        <p class="section-label">01 / About</p>
+        <h2>Curiosity before convention.</h2>
+
+        <p class="section-intro">
+          I am a student interested in understanding the
+          fundamental principles that govern the physical
+          and computational world.
+
+          My interests span theoretical physics, mathematical
+          structures, probability and systems design.
+
+          I enjoy approaching problems from first principles,
+          questioning assumptions and connecting ideas
+          across disciplines.
+
+          This website is a space to document my learning,
+          experiments, projects and evolving thoughts.
+        </p>
+      </div>
+    </section>
+
+    <!-- AREAS OF INTEREST -->
+
+    <section id="focus">
+      <div class="container">
+        <p class="section-label">02 / Areas of interest</p>
+        <h2>What I explore.</h2>
+
+        <p class="section-intro">
+          A few interconnected fields that continually
+          shape my intellectual interests.
+        </p>
+
+        <div class="grid">
+
+          <article class="card">
+            <p class="card-number">01 — PHYSICS</p>
+            <h3>Understanding Nature</h3>
+            <p>
+              Classical mechanics, electromagnetism,
+              theoretical physics and the fundamental
+              laws governing physical systems.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-number">02 — MATHEMATICS</p>
+            <h3>Abstract Structures</h3>
+            <p>
+              Calculus, linear algebra, probability,
+              discrete mathematics and the language
+              of mathematical reasoning.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-number">03 — INFORMATION</p>
+            <h3>Information & Complexity</h3>
+            <p>
+              Information theory, entropy, data
+              representation and the mathematics
+              behind information processing.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-number">04 — COMPUTATION</p>
+            <h3>Systems & Architecture</h3>
+            <p>
+              Systems design, distributed computing,
+              decentralized networks and the
+              architecture of complex systems.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL PERSPECTIVE -->
+
+    <section>
+      <div class="container">
+        <p class="section-label">03 / Perspective</p>
+
+        <p class="statement">
+          "I am less interested in memorising
+          <span>what is known</span> than in understanding
+          <span>why it is true</span> — and discovering
+          what remains unexplored."
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPLORATIONS -->
+
+    <section id="explorations">
+      <div class="container">
+        <p class="section-label">04 / Current explorations</p>
+        <h2>Learning in progress.</h2>
+
+        <p class="section-intro">
+          Areas I am currently exploring and developing
+          my understanding of.
+        </p>
+
+        <ul class="explore-list">
+          <li>
+            Mathematical foundations
+            <span>Calculus · Linear algebra · Probability</span>
+          </li>
+
+          <li>
+            Physical systems
+            <span>Mechanics · Electromagnetism</span>
+          </li>
+
+          <li>
+            Computational thinking
+            <span>Programming · Systems architecture</span>
+          </li>
+
+          <li>
+            Information and complexity
+            <span>Entropy · Information theory</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+
+    <section id="connect">
+      <div class="container">
+        <p class="section-label">05 / Connect</p>
+        <h2>Find me elsewhere.</h2>
+
+        <p class="section-intro">
+          Follow my work, projects and learning journey
+          through these platforms.
+        </p>
+
+        <div class="profiles">
+
+          <a class="profile-link"
+             href="https://www.linkedin.com/in/shivamkharge/"
+             target="_blank"
+             rel="me noopener noreferrer">
+             LinkedIn ↗
+          </a>
+
+          <a class="profile-link"
+             href="https://github.com/shivamkharge"
+             target="_blank"
+             rel="me noopener noreferrer">
+             GitHub ↗
+          </a>
+
+          <a class="profile-link"
+             href="https://x.com/shivamkharge"
+             target="_blank"
+             rel="me noopener noreferrer">
+             X ↗
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Shivam Kharge</p>
+      <p>Built with curiosity. Updated with time.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
