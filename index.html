@@ -120,6 +120,36 @@
       isolation: isolate;
       animation: portraitIn 1s .15s ease both;
     }
+        .portrait {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 0;
+      outline: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+
+      /* Soft feathered edge that blends the border into the background */
+      -webkit-mask-image: radial-gradient(
+        ellipse 74% 72% at 50% 48%,
+        #000 30%,
+        rgba(0,0,0,.85) 45%,
+        rgba(0,0,0,.5) 62%,
+        rgba(0,0,0,.15) 78%,
+        transparent 95%
+      );
+      mask-image: radial-gradient(
+        ellipse 74% 72% at 50% 48%,
+        #000 30%,
+        rgba(0,0,0,.85) 45%,
+        rgba(0,0,0,.5) 62%,
+        rgba(0,0,0,.15) 78%,
+        transparent 95%
+      );
+        }
+    
     .portrait-wrap::after {
       content: "";
       position: absolute;
