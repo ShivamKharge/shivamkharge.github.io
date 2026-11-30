@@ -295,6 +295,143 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
+    
+/* CHESS RATINGS */
+
+.chess-ratings {
+  margin-top: 32px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.chess-ratings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chess-ratings-header h3 {
+  margin: 8px 0;
+}
+
+.chess-ratings-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.chess-refresh {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  transition: .2s ease;
+}
+
+.chess-refresh:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chess-rating-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chess-rating-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.chess-platform {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.chess-platform a {
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.chess-main-rating {
+  display: flex;
+  flex-direction: column;
+  margin: 25px 0;
+}
+
+.chess-main-rating strong {
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  font-weight: 650;
+}
+
+.chess-main-rating span {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.chess-rating-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.chess-rating-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chess-rating-details span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chess-rating-details strong {
+  font-size: 15px;
+}
+
+.chess-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .chess-rating-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chess-ratings {
+    padding: 18px;
+  }
+
+  .chess-main-rating strong {
+    font-size: 40px;
+  }
+}
+    
   </style>
 </head>
 <body>
@@ -417,6 +554,67 @@
             to the game and helped me learn its foundations. I still enjoy returning to chess,
             analysing positions and seeing how small decisions shape an entire game.
           </p>
+          
+<div class="chess-ratings reveal">
+  <div class="chess-ratings-header">
+    <div>
+      <span class="eyebrow">COMPETITIVE CHESS</span>
+      <h3>My Chess Ratings</h3>
+      <p>Current ratings across my chess profiles.</p>
+    </div>
+    <button class="chess-refresh" id="chessRefresh" type="button">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="chess-rating-grid">
+
+    <div class="chess-rating-card">
+      <div class="chess-platform">
+        <span>Chess.com</span>
+        <a href="https://www.chess.com/member/ShivamKharge"
+           target="_blank" rel="noopener">Profile ↗</a>
+      </div>
+
+      <div class="chess-main-rating">
+        <strong id="cc-rapid">—</strong>
+        <span>Rapid</span>
+      </div>
+
+      <div class="chess-rating-details">
+        <div><span>Blitz</span><strong id="cc-blitz">—</strong></div>
+        <div><span>Bullet</span><strong id="cc-bullet">—</strong></div>
+        <div><span>Peak Rapid</span><strong id="cc-peak">—</strong></div>
+      </div>
+    </div>
+
+    <div class="chess-rating-card">
+      <div class="chess-platform">
+        <span>Lichess</span>
+        <a href="https://lichess.org/@/Shivam_Kharge"
+           target="_blank" rel="noopener">Profile ↗</a>
+      </div>
+
+      <div class="chess-main-rating">
+        <strong id="li-rapid">—</strong>
+        <span>Rapid</span>
+      </div>
+
+      <div class="chess-rating-details">
+        <div><span>Blitz</span><strong id="li-blitz">—</strong></div>
+        <div><span>Bullet</span><strong id="li-bullet">—</strong></div>
+        <div><span>Classical</span><strong id="li-classical">—</strong></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chess-footer">
+    <span id="chess-status">Loading ratings...</span>
+    <span>Public API data</span>
+  </div>
+</div>
+          
           <div class="chess-meta">
             <a class="profile-link" href="https://www.chess.com/member/ShivamKharge" target="_blank" rel="noopener">Chess.com · ShivamKharge ↗</a>
             <a class="profile-link" href="https://lichess.org/@/Shivam_Kharge" target="_blank" rel="noopener">Lichess · Shivam_Kharge ↗</a>
